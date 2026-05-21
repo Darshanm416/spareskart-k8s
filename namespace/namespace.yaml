@@ -1,0 +1,8 @@
+# Isolates all spareparts workloads in one logical boundary (RBAC, quotas, naming).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: spareparts
+  labels:
+    app.kubernetes.io/part-of: spareskart
+    app.kubernetes.io/managed-by: kubectl

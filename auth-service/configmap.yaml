@@ -1,0 +1,26 @@
+# Non-sensitive configuration. Pods load these as environment variables via envFrom.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-service-config
+  namespace: spareparts
+  labels:
+    app: auth-service
+    app.kubernetes.io/name: auth-service
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: spareskart
+data:
+  # HTTP server (Spring Boot reads SERVER_PORT)
+  SERVER_PORT: "8080"
+
+  # Spring DataSource (auth-service application.yml)
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-service:5432/auth_db
+
+  # Optional app settings
+  CORS_ALLOWED_ORIGINS: "http://localhost:5173,http://localhost:3000"
+  JWT_EXPIRATION_MS: "86400000"
+
+  # Redis (reserved for future use in auth-service)
+  REDIS_HOST: redis-service
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
