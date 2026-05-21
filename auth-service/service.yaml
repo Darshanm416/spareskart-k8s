@@ -1,0 +1,20 @@
+# ClusterIP: reachable only inside the cluster (no external exposure yet).
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-service
+  namespace: spareparts
+  labels:
+    app: auth-service
+    app.kubernetes.io/name: auth-service
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: spareskart
+spec:
+  type: ClusterIP
+  selector:
+    app: auth-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
